@@ -53,6 +53,15 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}  # Needed to get PR information, if any
         run: mvn -B -V compile
 
+      # TEMPORARY (issue #1478): show runner kernel and the Mongo versions the tests use
+      - name: Show kernel and Mongo versions
+        run: |
+          uname -r
+          for image in mongo:8 mongo:latest; do
+            echo "== $image"
+            docker run --rm "$image" mongod --version | head -1 || true
+          done
+
       # Run tests when Java version is not 21 (Sonar runs tests and analysis on JDK 21)
       - name: Run tests
         if: ${{ matrix.java_version != '21' }}
