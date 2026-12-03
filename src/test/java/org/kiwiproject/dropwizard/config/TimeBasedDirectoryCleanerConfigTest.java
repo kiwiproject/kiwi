@@ -231,9 +231,12 @@ class TimeBasedDirectoryCleanerConfigTest {
     }
 
     private static void softAssertConcurrentCleanerDeleteCounts(SoftAssertions softly, TimeBasedDirectoryCleaner cleaner, int totalFileCount) {
+        // Note: One cleaner can legitimately win every race and delete all the files while the other deletes none,
+        // so we can't require that each cleaner's count is strictly less than the total. The sum of both cleaners'
+        // counts is verified separately in softAssertTotalDeleteCount.
         softly.assertThat(cleaner.getDeleteCount())
-                .describedAs("delete count should be less than total file count")
-                .isLessThan(totalFileCount);
+                .describedAs("delete count should not exceed total file count")
+                .isLessThanOrEqualTo(totalFileCount);
 
         var deleteErrorCount = cleaner.getDeleteErrorCount();
         softly.assertThat(deleteErrorCount)
