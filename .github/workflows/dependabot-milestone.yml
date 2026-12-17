@@ -1,0 +1,10 @@
+name: Dependabot milestone
+on:
+  pull_request:
+    types: [ opened, reopened ]
+permissions:
+  issues: write
+  pull-requests: write
+jobs:
+  milestone:
+    uses: kiwiproject/github-workflows/.github/workflows/dependabot-milestone.yml@adc4390a850b2c9dfc900d15b08316f8d77dfafd # v1.0.0
