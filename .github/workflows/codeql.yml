@@ -21,4 +21,4 @@ jobs:
       actions: read
       contents: read
       security-events: write
-    uses: kiwiproject/github-workflows/.github/workflows/codeql-java-kotlin.yml@c15598ab4e26ce810679b82ba876767b5c5b6d71 # unreleased, repin before merging
+    uses: kiwiproject/github-workflows/.github/workflows/codeql-java-kotlin.yml@c7e429d4df8f7989d588795d640e0df5344726f4 # v1.1.0
