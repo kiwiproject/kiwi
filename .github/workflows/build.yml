@@ -5,9 +5,6 @@ on:
       - main
   pull_request:
     types: [ opened, synchronize, reopened ]
-    paths-ignore:
-      - '**/*.md'
-      - '**/*.txt'
 permissions:
   contents: read
   pull-requests: read  # lets SonarCloud read pull request metadata
