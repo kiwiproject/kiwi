@@ -1,8 +1,6 @@
 name: Print Delomboked Sources
 
 on:
-  push:
-    branches: [ "ci/workflow-permissions" ]  # temporary, to try it out
   workflow_dispatch:
     # no inputs needed here
 
