@@ -8,6 +8,10 @@ on:
     paths-ignore:
       - '**/*.md'
       - '**/*.txt'
+permissions:
+  contents: read
+  pull-requests: read  # lets SonarCloud read pull request metadata
+
 jobs:
   build:
     name: Build
